@@ -1,0 +1,115 @@
+body{
+    margin: 0;
+    background: #ffe5e5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    opacity: 0;
+    transition: opacity 0.8s ease;
+}
+
+body.fade-in{
+    opacity: 1;
+}
+
+.gallery{
+    /* display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+    gap: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 1000px; */
+
+    display: flex;
+    gap: 15px;
+    padding: 20px;
+    width: 90%;
+    max-width: 1000px;
+
+    /* clé pour que ça s’ouvre vers la gauche */
+    flex-direction: row-reverse;
+}
+
+.photo{
+     position: relative;
+    height: 420px;
+    overflow: hidden;
+    border-radius: 10px;
+    cursor: pointer;
+
+    /* toutes les images prennent la même place */
+    flex: 1;
+    /* transition: flex 0.4s ease; */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.6s ease, transform 0.6s ease, flex 0.4s ease;
+}
+
+.photo:hover{
+    /* transform: scale(1.05); */
+    flex: 4;
+}
+
+.gallery:hover .photo{
+    flex: 0.8;
+}
+
+.gallery .photo:hover{
+    flex: 4;
+}
+
+.photo img{
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 10px;
+}
+
+.photo.show{
+    opacity: 1;
+    transform: translateY(0);
+}
+
+
+/* MODE TELEPHONE */
+@media (max-width: 768px){
+
+    body{
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .gallery{
+        display: flex;
+        flex-direction: column;
+        height: 100vh;
+        width: 100%;
+        gap: 0;
+        padding: 0;
+
+        /* scroll vertical snap */
+        overflow-y: scroll;
+        scroll-snap-type: y mandatory;
+    }
+
+    .photo{
+        /* flex: none; */
+        width: 100%;
+        height: 100vh;
+
+        /* snap position */
+        /* scroll-snap-align: start; */
+        border-radius: 0;
+    }
+
+    .photo img{
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        border-radius: 0;
+    }
+
+}
+
+
